@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Studio — Studio &amp; Kafe</title>
+<meta name="description" content="Happy Studio, studio foto dan kafe milik keluarga. Booking, katalog, video, dan lokasi kami.">
+<meta name="theme-color" content="#F1E2CD">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,700,100&family=Plus+Jakarta+Sans:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1E2CD; --orange:#FD6909; --ink:#241913;
+  --head:"Fraunces","Georgia","Times New Roman",serif; --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,.8,.2,1); --slow:cubic-bezier(.6,0,.2,1);
+  --skybg:linear-gradient(180deg,#8CC0E9 0%,#B2D8F1 36%,#D6E9F3 64%,var(--paper) 100%);
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .14  0 0 0 0 .1  0 0 0 0 .07  0 0 0 .9 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{min-height:100svh;overflow-x:hidden;color:var(--ink);font:400 14px/1.6 var(--body);background:var(--paper);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body.lock{overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.2;mix-blend-mode:multiply;background:var(--grain)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+button{font:inherit;color:inherit}
+.cap{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- Langit biru halftone ---------- */
+.sky,#intro{background:var(--skybg)}
+.sky::before,#intro::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(30,92,150,.34) 26%,transparent 31%) 0 0/7px 7px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 45%,transparent 85%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 45%,transparent 85%)}
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.sky>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.cl{position:absolute;left:0;width:100%;will-change:transform}
+.cloud{position:absolute;left:-90vw;width:80vw;max-width:620px;height:14vh;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(241,226,205,.75),rgba(241,226,205,0) 68%);animation:drift linear infinite;will-change:transform}
+@keyframes drift{to{transform:translateX(230vw)}}
+
+/* ---------- Halaman ---------- */
+.stage{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:22px 24px 48px}
+.rise{opacity:0;transform:translateY(26px)}
+.ready .rise{opacity:1;transform:none;transition:opacity 1.5s var(--ease) var(--d,0s),transform 1.8s var(--ease) var(--d,0s)}
+.meta{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding-bottom:12px;border-bottom:1px solid var(--orange)}
+.logo{display:flex;align-items:center}
+.logo img{display:block;height:40px;width:auto}
+.logo.fb{width:38px;height:38px;justify-content:center;border-radius:50%;background:var(--orange);font:700 .9rem var(--head);font-variation-settings:"SOFT" 100}
+h1{margin:26px 0 0;font:700 clamp(2.8rem,14vw,4.4rem)/1 var(--head);font-variation-settings:"SOFT" 100;letter-spacing:-.03em}
+.tagline{margin:18px 0 0;max-width:36ch;font-size:14px}
+
+@media (min-width: 900px) {
+  .stage{max-width:960px;padding:40px 40px 64px}
+  .logo img{height:90px}
+  .logo.fb{width:90px;height:90px;font-size:1.8rem}
+  h1{font-size:5.5rem}
+  .tagline{font-size:16px;max-width:48ch}
+}
+
+/* ---------- Karangan balon ---------- */
+.balloons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:center;column-gap:12px;row-gap:28px;margin-top:34px;align-items:start}
+.bwrap{display:flex;position:relative;z-index:1;justify-content:center}
+.bwrap:nth-child(1){--rot:-5deg;z-index:2}
+.bwrap:nth-child(2){--rot:4deg;margin-top:34px;z-index:1}
+.bwrap:nth-child(3){--rot:-3deg;margin-top:-6px;z-index:3}
+.bwrap:nth-child(4){--rot:6deg;margin-top:26px;z-index:2}
+.par{display:flex;will-change:transform}
+.float{display:flex;flex-direction:column;align-items:center;width:100%;max-width:170px;animation:bob var(--dur,12s) ease-in-out var(--delay,0s) infinite;transform-origin:50% 0}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-8px) rotate(.6deg)}}
+.bln{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.art{display:block;min-height:120px;transform:rotate(var(--rot));transition:transform 1.4s var(--ease)}
+.art img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 12px rgba(36,25,19,.2))}
+.bln:hover .art{transform:rotate(var(--rot)) scale(1.025)}
+.tag{position:relative;z-index:4;margin-top:10px;padding:8px 10px 7px;border:1px solid var(--orange);background:var(--paper);width:100%;max-width:168px;text-align:left}
+.tag b{display:block;font-weight:400;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.tag span{display:block;margin-top:3px;font-size:12px;line-height:1.3}
+
+@media (min-width:900px){
+  .balloons{grid-template-columns:repeat(2,minmax(0,250px));column-gap:28px;row-gap:36px;margin-top:44px}
+  .float{max-width:225px}
+  .tag{max-width:210px;padding:9px 12px 8px}
+  .tag b{font-size:10.5px;letter-spacing:.14em}
+  .tag span{font-size:12.5px}
+  .bwrap:nth-child(2){margin-top:64px}
+  .bwrap:nth-child(4){margin-top:52px}
+}
+
+/* ---------- Efek ---------- */
+#flash{position:fixed;inset:0;z-index:62;pointer-events:none;background:var(--paper);opacity:0}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+#fx i{position:absolute;display:block;border-radius:50%;background:var(--ink);will-change:transform,opacity}
+
+/* ---------- Kartu ---------- */
+.modal{position:fixed;inset:0;z-index:65;display:flex;align-items:flex-end;justify-content:center;background:rgba(36,25,19,.36);opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility .9s}
+.modal.open{opacity:1;visibility:visible}
+.card{position:relative;width:min(100%,460px);padding:26px 26px calc(24px + env(safe-area-inset-bottom));background:var(--paper);border-top:2px solid var(--orange);transform:translateY(40px);opacity:0;transition:transform 1s var(--ease),opacity .9s var(--ease)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.3;background:var(--grain)}
+.modal.open .card{transform:none;opacity:1}
+.card .row{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--orange)}
+.x{border:0;background:none;padding:6px 0 6px 12px;cursor:pointer}
+.card h2{margin:22px 0 8px;font:700 1.7rem/1.15 var(--head);font-variation-settings:"SOFT" 100;letter-spacing:-.02em}
+.card p{margin:0 0 24px;max-width:38ch}
+.btn{display:block;width:100%;padding:15px 16px;border:1px solid var(--orange);background:var(--orange);color:var(--ink);text-align:center;text-decoration:none;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .6s var(--ease),color .6s var(--ease)}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.again{display:block;margin:16px auto 0;padding:4px;border:0;background:none;cursor:pointer;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.mute{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:68;padding:6px 10px;border:1px solid var(--orange);background:var(--paper);cursor:pointer;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- Pembuka ---------- */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;cursor:pointer}
+#intro.go{animation:fadeout 2s var(--slow) 1.3s forwards}
+@keyframes fadeout{to{opacity:0;visibility:hidden}}
+.hb{position:relative;z-index:1;width:min(78vw,380px);animation:hover 9s ease-in-out infinite;will-change:transform}
+.hb img{display:block;width:100%;height:auto;filter:drop-shadow(0 28px 22px rgba(36,25,19,.22))}
+#intro.go .hb{animation:liftoff 3.8s var(--slow) forwards}
+@keyframes hover{50%{transform:translateY(-10px)}}
+@keyframes liftoff{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-140vh) scale(.94)}}
+.intro-cap{position:absolute;z-index:1;bottom:max(30px,env(safe-area-inset-bottom))}
+#intro.go .intro-cap{opacity:0;transition:opacity .6s}
+
+@media (min-width:600px){.stage{padding-top:40px}}
+@media (prefers-reduced-motion:reduce){.float,.cloud,.hb{animation:none!important}.rise{opacity:1;transform:none}#intro{display:none}}
+</style>
+</head>
+<body>
+
+<div class="sky" id="sky" aria-hidden="true"></div>
+<button class="mute" id="mute" aria-pressed="false">Suara aktif</button>
+
+<main class="stage">
+  <div class="meta rise" style="--d:.1s">
+    <div class="logo fb" id="logo">HS</div>
+    <span class="cap">Studio &amp; Kafe</span>
+  </div>
+  <h1 class="rise" style="--d:.25s" id="name"></h1>
+  <p class="tagline rise" style="--d:.4s" id="tagline"></p>
+  <section class="balloons" id="balloons" aria-label="Tautan Happy Studio"></section>
+  <p class="hint cap rise" style="--d:1.4s">Klik balon untuk meletuskannya</p>
+  <footer class="rise" style="--d:1.5s" id="foot"></footer>
+</main>
+
+<div id="fx" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-hidden="true">
+  <div class="card">
+    <div class="row"><span class="cap" id="mCap"></span><button class="x cap" id="mClose">Tutup</button></div>
+    <h2 id="mTitle"></h2>
+    <p id="mMsg"></p>
+    <a class="btn" id="mGo" target="_blank" rel="noopener"></a>
+    <button class="again" id="mAgain">Tampilkan balon lagi</button>
+  </div>
+</div>
+
+<div id="intro" aria-hidden="true">
+  <div class="hb" id="hb"></div>
+  <span class="intro-cap cap">Happy Studio</span>
+</div>
+
+<script>
+/* =====================================================
+   EMERGENCY RN? INFO CHNAGE RN???? RUN HERE RUN HERE RUN HERE # emergency help how info information
+   ===================================================== */
+const SITE_CONFIG = {
+  name: "Happy Studio",
+  tagline: "Studio dan kafe // Jadikan aku teman bahagiamu! .",
+  initials: "HS",
+  footer: "Happy Studio . Dibuat oleh @Nasvyni . sampai bertemu.",
+  logo: "assets/logo.png",
+  photos: {
+    hero: "assets/HOTAIRBALON.png", // balon udara pembuka
+    sky: ""                          // whn when yah diganti # todo
+},
+  links: [
+    { id: "wa", label: "WhatsApp", sub: "Pesan dan booking studio", photo: "assets/baloon.png",
+      url: "https://wa.me/6285338338828",
+      title: "Kirim pesan kepada kami", message: "Untuk daftar kelas Zumba/tanya jadwal. Kami membalas 24/7.", cta: "Chat di WA" },
+    { id: "ig", label: "Instagram", sub: "Katalog & kabar terbaru", photo: "assets/baloon.png",
+      url: "https://www.instagram.com/happy.studio27?bqrl=a2JwNmk0MGQzb3k=",
+      title: "Katalog dan kabar terbaru", message: "Jadwal kelas, menu kafe, pricelist sewa studio + keseruan di Happy Studio dikumpulkan di Instagram.", cta: "Buka Instagram" },
+    { id: "tt", label: "TikTok", sub: "Segera hadir", photo: "assets/baloon.png",
+      url: "#",
+      title: "TikTok menyusul", message: "Akun TikTok Happy Studio sedang disiapkan. Sementara ini bisa cek Instagram atau WhatsApp kami.", cta: "Kembali" },
+    { id: "gm", label: "Google Maps", sub: "Lokasi kami", photo: "assets/baloon.png",
+      url: "https://maps.app.goo.gl/SVotoJm9LjF2r4HUA?g_st=iw",
+      title: "Datang berkunjung", message: "Buka peta untuk rute, jam buka + foto tempat kami.", cta: "Buka Google Maps" }
+  ]
+};
+
+const $ = s => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function addImg(parent, src){
+  if (!src) return;
+  const im = new Image(); im.alt = ""; im.decoding = "async";
+  im.onerror = () => im.remove(); im.src = src; parent.prepend(im);
+}
+
+/* ---------- Isi halaman ---------- */
+document.title = SITE_CONFIG.name + " — Studio & Kafe";
+$("#name").textContent = SITE_CONFIG.name;
+$("#tagline").textContent = SITE_CONFIG.tagline;
+$("#foot").textContent = SITE_CONFIG.footer;
+$("#logo").textContent = SITE_CONFIG.initials;
+{ const lg = $("#logo"), im = new Image(); im.alt = "Logo " + SITE_CONFIG.name;
+  im.onload = () => { lg.classList.remove("fb"); lg.textContent = ""; lg.appendChild(im); };
+  im.src = SITE_CONFIG.logo; }
+addImg($("#hb"), SITE_CONFIG.photos.hero);
+
+/* ---------- Langit & awan ---------- */
+const sky = $("#sky");
+addImg(sky, SITE_CONFIG.photos.sky);
+[[12,44,.5],[36,70,.8],[60,56,.4],[80,90,.7]].forEach(([top,dur,depth],i)=>{
+  const c = document.createElement("div");
+  c.className = "cl"; c.dataset.d = depth; c.style.top = top + "%";
+  c.innerHTML = `<div class="cloud" style="animation-duration:${dur*3}s;animation-delay:-${i*55}s;height:${12+i*2}vh"></div>`;
+  sky.appendChild(c);
+});
+
+/* ---------- Karangan balon ---------- */
+const wrap = $("#balloons");
+SITE_CONFIG.links.forEach((l, i) => {
+  const w = document.createElement("div");
+  w.className = "bwrap rise";
+  w.style.cssText = `--d:${.7 + i*.18}s;--dur:${11 + i*1.6}s;--delay:-${i*2.7}s`;
+  w.dataset.d = [.9,1.4,1.1,1.6][i % 4];
+  w.innerHTML = `
+    <div class="par"><div class="float">
+      <button class="bln" aria-label="${l.label}: ${l.sub}. Klik untuk membuka"><span class="art"></span></button>
+      <div class="tag"><b>${l.label}</b><span>${l.sub}</span></div>
+    </div></div>`;
+  addImg(w.querySelector(".art"), l.photo);
+  w.querySelector(".bln").addEventListener("click", () => pop(l, w));
+  wrap.appendChild(w);
+});
+
+/* ---------- Paralaks halus ---------- */
+const layers = [...document.querySelectorAll(".cl"), ...document.querySelectorAll(".bwrap")];
+let tx = 0, ty = 0, cx = 0, cy = 0;
+if (!reduce){
+  addEventListener("pointermove", e => { tx = e.clientX/innerWidth - .5; ty = e.clientY/innerHeight - .5; }, {passive:true});
+  addEventListener("scroll", () => { ty = Math.min(.5, scrollY/innerHeight - .25); }, {passive:true});
+  (function tick(){
+    cx += (tx - cx) * .04; cy += (ty - cy) * .04;
+    layers.forEach(el => {
+      const d = +el.dataset.d;
+      (el.querySelector(".par") || el).style.transform = `translate3d(${(-cx*18*d).toFixed(2)}px,${(-cy*14*d).toFixed(2)}px,0)`;
+    });
+    requestAnimationFrame(tick);
+  })();
+}
+
+/* ---------- Suara: klik rana halus ---------- */
+let ctx, muted = false;
+try { muted = localStorage.getItem("hs-muted") === "1"; } catch(e){}
+const muteBtn = $("#mute");
+function syncMute(){ muteBtn.setAttribute("aria-pressed", muted); muteBtn.textContent = muted ? "Suara mati" : "Suara aktif"; }
+syncMute();
+muteBtn.addEventListener("click", () => { muted = !muted; syncMute(); try { localStorage.setItem("hs-muted", muted ? "1" : "0"); } catch(e){} });
+function shutter(){
+  if (muted) return;
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+    const t = ctx.currentTime;
+    [0, .055].forEach((off, k) => {
+      const len = Math.floor(ctx.sampleRate * .04), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 4);
+      const s = ctx.createBufferSource(); s.buffer = buf;
+      const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = k ? 1700 : 2600; bp.Q.value = .9;
+      const g = ctx.createGain(); g.gain.value = .22;
+      s.connect(bp).connect(g).connect(ctx.destination); s.start(t + off);
+    });
+    const o = ctx.createOscillator(), og = ctx.createGain();
+    o.frequency.setValueAtTime(210, t); o.frequency.exponentialRampToValueAtTime(70, t + .1);
+    og.gain.setValueAtTime(.14, t); og.gain.exponentialRampToValueAtTime(.001, t + .12);
+    o.connect(og).connect(ctx.destination); o.start(t); o.stop(t + .13);
+  } catch(e){}
+}
+
+/* ---------- Titik tinta halftone menyebar ---------- */
+function inkDisperse(r){
+  const fx = $("#fx");
+  for (let i = 0; i < 46; i++){
+    const p = document.createElement("i"), s = 1.5 + Math.random()*3.5;
+    const x = r.left + r.width*(.15 + Math.random()*.7), y = r.top + r.height*(.1 + Math.random()*.75);
+    p.style.cssText = `left:${x}px;top:${y}px;width:${s}px;height:${s}px`;
+    fx.appendChild(p);
+    p.animate([
+      {transform:"translate(0,0)", opacity:.75},
+      {transform:`translate(${(Math.random()-.5)*60}px,${-30 - Math.random()*90}px)`, opacity:0}
+    ], {duration:1500 + Math.random()*900, delay:Math.random()*350, easing:"cubic-bezier(.2,.6,.2,1)", fill:"both"}).onfinish = () => p.remove();
+  }
+}
+
+/* ---------- Buka balon ---------- */
+const modal = $("#modal");
+let lastWrap = null;
+function pop(link, w){
+  if (w.classList.contains("gone")) return;
+  const art = w.querySelector(".art"), r = art.getBoundingClientRect();
+  shutter();
+  if (reduce){ w.classList.add("gone"); return openCard(link, w); }
+  $("#flash").animate([{opacity:0},{opacity:.55,offset:.18},{opacity:0}], {duration:520, easing:"cubic-bezier(.2,.7,.2,1)"});
+  inkDisperse(r);
+  art.animate([
+    {opacity:1, filter:"blur(0)"},
+    {opacity:0, filter:"blur(9px)"}
+  ], {duration:1100, easing:"cubic-bezier(.4,0,.2,1)", fill:"forwards"}).onfinish = () => { w.classList.add("gone"); art.getAnimations().forEach(a => a.cancel()); };
+  setTimeout(() => openCard(link, w), 800);
+}
+function openCard(link, w){
+  lastWrap = w;
+  $("#mCap").textContent = link.label;
+  $("#mTitle").textContent = link.title;
+  $("#mMsg").textContent = link.message;
+  const go = $("#mGo"); go.textContent = link.cta; go.href = link.url;
+  modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lock");
+  setTimeout(() => go.focus({preventScroll:true}), 120);
+}
+function closeCard(){
+  modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("lock");
+  if (lastWrap){
+    const w = lastWrap;
+    w.classList.remove("gone"); void w.offsetWidth; w.classList.add("develop");
+    w.querySelector(".bln").focus({preventScroll:true});
+  }
+}
+["#mAgain", "#mClose"].forEach(s => $(s).addEventListener("click", closeCard));
+modal.addEventListener("click", e => { if (e.target === modal) closeCard(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeCard(); });
+
+/* ---------- Pembuka ---------- */
+const intro = $("#intro");
+let launched = false;
+function launch(){
+  if (launched) return; launched = true;
+  intro.classList.add("go");
+  setTimeout(() => document.body.classList.add("ready"), 1900);
+  setTimeout(() => intro.remove(), 5000);
+}
+if (reduce){ document.body.classList.add("ready"); intro.remove(); }
+else { setTimeout(launch, 1400); intro.addEventListener("click", launch); }
+</script>
+</body>
+</html>
